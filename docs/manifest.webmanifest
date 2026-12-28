@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Zib: De Volta pra Casa",
+  "short_name": "Zib",
+  "description": "Jogo de plataforma em pixel art. Ajude o Zib, um alienígena rebelde, a achar as peças da nave e voltar pra casa. Teclado, mouse e joystick. Funciona sem internet.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0a1428",
+  "theme_color": "#0a1428",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ]
+}

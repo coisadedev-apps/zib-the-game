@@ -9,7 +9,7 @@ class Sonho extends Phaser.Scene {
   create() {
     Som.zona = 8; this.vida = 3; this.moedas = 0; this.invul = 0; this.recarga = 0; this.t = 0; this.proxMoeda = 1200; this.proxBicho = 3000; this.fim = false; this.lista = []; // lista: moedas, bichos e tiros, cada um com seu tipo
     this.rnd = new Phaser.Math.RandomDataGenerator([Date.now()]); this.input.setDefaultCursor('none');
-    const cam = this.cameras.main; cam.setBackgroundColor(0x1b1040); if (cam.postFX) { cam.postFX.addBloom(0xffffff, 1, 1, 1, 1, 4); cam.postFX.addColorMatrix().brightness(1.45); cam.postFX.addVignette(0.5, 0.5, 0.85, 0.45); }
+    const cam = this.cameras.main; cam.setBackgroundColor(0x1b1040); brilho(cam, 1, [0.85, 0.45]);
     // fundo de sonho: estrelas, luas de cor estranha e um robô gigante que passa devagar
     this.fundo = Array.from({ length: 90 }, (_, i) => { const p = 1 + i % 3; return Object.assign(this.add.image(Math.random() * W, Math.random() * H, 't', 'px').setScale(p).setAlpha(0.2 + p * 0.2), { v: p * 45 }); });
     for (const [x, y, i, c, e, v] of [[300, 130, 14, 0x3a2470, 12, 14], [860, 400, 14, 0x502a6e, 20, 22], [1500, 250, 360, 0x36225f, 22, 30]]) this.fundo.push(Object.assign(this.im(x, y, i, c, e), { v, larga: e * 16 }));

@@ -14,7 +14,7 @@ class Oficina extends Phaser.Scene {
   create() {
     Som.zona = 4; this.ocupado = false; this.input.setDefaultCursor('default');
     const zn = ZONAS[2], cam = this.cameras.main; cam.setBackgroundColor(0x1d0d18);
-    if (cam.postFX) { cam.postFX.addBloom(0xffffff, 1, 1, 1, 0.9, 4); cam.postFX.addColorMatrix().brightness(1.45); cam.postFX.addVignette(0.5, 0.5, 0.95, 0.3); }
+    brilho(cam, 0.9, [0.95, 0.3]);
     // cenário
     ventilador(this, 96, 90, 4, zn.longe); const pas = ventilador(this, 420, 60, 4, zn.longe)[1]; this.tweens.add({ targets: pas, rotation: Math.PI * 2, duration: 2600, repeat: -1 }); // um parado, um girando
     for (let j = 0; j < 4; j++) this.im(250, 20 + j * 64, 23, zn.perto); this.im(250, 276, 6, zn.perto).setVisible(false);

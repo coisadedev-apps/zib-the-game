@@ -1,5 +1,5 @@
 // Guarda o jogo no aparelho para funcionar sem internet. montar.py troca a versão a cada mudança.
-const CACHE = 'zib-c5a41dd265', ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './licencas.txt', './privacidade.html'];
+const CACHE = 'zib-0d405f77f8', ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './licencas.txt', './privacidade.html'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting())));
 // só apaga os caches do Zib: outros jogos podem morar no mesmo endereço (github.io)
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('zib-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

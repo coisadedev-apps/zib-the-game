@@ -43,7 +43,7 @@ class Fase extends Phaser.Scene {
     cam.setZoom(Z).setBounds(0, 0, LARG * T, ALT * T).setRoundPixels(false);
     this.frente = 34; this.focar(1e4);
     cam.setBackgroundColor(this.zn.fundo);
-    if (cam.postFX) { cam.postFX.addBloom(0xffffff, 1, 1, 1, 0.9, 4); cam.postFX.addColorMatrix().brightness(1.45); cam.postFX.addVignette(0.5, 0.5, 0.95, 0.35); }
+    brilho(cam, 0.9, [0.95, 0.35]);
 
     this.teclas = this.input.keyboard.addKeys('LEFT,RIGHT,UP,A,D,W,SPACE,M,X,J,C,K');
     this.input.mouse.disableContextMenu(); // o botão direito é o escudo

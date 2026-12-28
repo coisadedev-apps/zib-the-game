@@ -15,7 +15,7 @@ class Historia extends Phaser.Scene {
 
   create() {
     Som.zona = 3; this.n = -1; this.saindo = false;
-    const cam = this.cameras.main; if (cam.postFX) { cam.postFX.addBloom(0xffffff, 1, 1, 1, 0.9, 4); cam.postFX.addColorMatrix().brightness(1.45); }
+    const cam = this.cameras.main; brilho(cam);
     this.palco = this.add.container(0, 0);
     this.add.image(W / 2, H - 45, 't', S.cheio).setTint(0x05070f).setDisplaySize(W, 90).setDepth(5);
     this.fala = texto(this, W / 2, H - 45, '', 16).setOrigin(0.5).setAlign('center').setDepth(6);

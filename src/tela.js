@@ -230,4 +230,5 @@ document.fonts.load('24px Pixel').catch(() => {}).then(() => {
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH }, input: { gamepad: true },
     physics: { default: 'arcade', arcade: { gravity: { y: 900 }, fixedStep: false } }, scene: [Fase, Tela, Historia, Sonho, Oficina, Pausa],
   });
+  jogo.events.on('poststep', medeQuadros);
 });

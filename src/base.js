@@ -86,6 +86,24 @@ async function telaCheia() {
   await document.documentElement.requestFullscreen(); if (navigator.keyboard && navigator.keyboard.lock) navigator.keyboard.lock(['Escape']).catch(() => {});
 }
 
+// Brilho da imagem. Sem placa de vídeo ele deixa o jogo 5 vezes mais lento: abaixo de 30 quadros por segundo em duas medidas seguidas de 3 s, fica sem ele até fechar o jogo.
+const Leve = { ligado: false, desde: 0, antes: 0, quadros: 0, ruins: 0 };
+function brilho(cam, forca = 0.9, borda) {
+  if (!cam.postFX || Leve.ligado) return;
+  cam.postFX.addBloom(0xffffff, 1, 1, 1, forca, 4); cam.postFX.addColorMatrix().brightness(1.45); // o brilho escurece a imagem; o segundo efeito compensa
+  if (borda) cam.postFX.addVignette(0.5, 0.5, ...borda);
+}
+function medeQuadros() {
+  if (Leve.ligado || !jogo.loop.running) return;
+  const t = performance.now(), parou = t - Leve.antes > 500; Leve.antes = t; // carregando ou janela escondida: não conta
+  if (parou) { Leve.desde = t; Leve.quadros = 0; return; }
+  Leve.quadros++; if (t - Leve.desde < 3000) return;
+  Leve.ruins = Leve.quadros / (t - Leve.desde) < 0.03 ? Leve.ruins + 1 : 0; Leve.desde = t; Leve.quadros = 0;
+  if (Leve.ruins < 2) return;
+  Leve.ligado = true;
+  for (const c of jogo.scene.getScenes(true)) if (c.cameras.main.postFX) c.cameras.main.postFX.clear();
+}
+
 // Transição: a tela se desfaz em blocos grandes e volta.
 function transicao(cena, abrir, depois) {
   const cam = cena.cameras.main, o = { q: abrir ? 40 : 0 }, fx = cam.postFX && cam.postFX.addPixelate(o.q);

@@ -514,6 +514,24 @@ async function telaCheia() {
   await document.documentElement.requestFullscreen(); if (navigator.keyboard && navigator.keyboard.lock) navigator.keyboard.lock(['Escape']).catch(() => {});
 }
 
+// Brilho da imagem. Sem placa de vídeo ele deixa o jogo 5 vezes mais lento: abaixo de 30 quadros por segundo em duas medidas seguidas de 3 s, fica sem ele até fechar o jogo.
+const Leve = { ligado: false, desde: 0, antes: 0, quadros: 0, ruins: 0 };
+function brilho(cam, forca = 0.9, borda) {
+  if (!cam.postFX || Leve.ligado) return;
+  cam.postFX.addBloom(0xffffff, 1, 1, 1, forca, 4); cam.postFX.addColorMatrix().brightness(1.45); // o brilho escurece a imagem; o segundo efeito compensa
+  if (borda) cam.postFX.addVignette(0.5, 0.5, ...borda);
+}
+function medeQuadros() {
+  if (Leve.ligado || !jogo.loop.running) return;
+  const t = performance.now(), parou = t - Leve.antes > 500; Leve.antes = t; // carregando ou janela escondida: não conta
+  if (parou) { Leve.desde = t; Leve.quadros = 0; return; }
+  Leve.quadros++; if (t - Leve.desde < 3000) return;
+  Leve.ruins = Leve.quadros / (t - Leve.desde) < 0.03 ? Leve.ruins + 1 : 0; Leve.desde = t; Leve.quadros = 0;
+  if (Leve.ruins < 2) return;
+  Leve.ligado = true;
+  for (const c of jogo.scene.getScenes(true)) if (c.cameras.main.postFX) c.cameras.main.postFX.clear();
+}
+
 // Transição: a tela se desfaz em blocos grandes e volta.
 function transicao(cena, abrir, depois) {
   const cam = cena.cameras.main, o = { q: abrir ? 40 : 0 }, fx = cam.postFX && cam.postFX.addPixelate(o.q);
@@ -600,7 +618,7 @@ class Fase extends Phaser.Scene {
     cam.setZoom(Z).setBounds(0, 0, LARG * T, ALT * T).setRoundPixels(false);
     this.frente = 34; this.focar(1e4);
     cam.setBackgroundColor(this.zn.fundo);
-    if (cam.postFX) { cam.postFX.addBloom(0xffffff, 1, 1, 1, 0.9, 4); cam.postFX.addColorMatrix().brightness(1.45); cam.postFX.addVignette(0.5, 0.5, 0.95, 0.35); }
+    brilho(cam, 0.9, [0.95, 0.35]);
 
     this.teclas = this.input.keyboard.addKeys('LEFT,RIGHT,UP,A,D,W,SPACE,M,X,J,C,K');
     this.input.mouse.disableContextMenu(); // o botão direito é o escudo
@@ -1425,7 +1443,7 @@ class Historia extends Phaser.Scene {
 
   create() {
     Som.zona = 3; this.n = -1; this.saindo = false;
-    const cam = this.cameras.main; if (cam.postFX) { cam.postFX.addBloom(0xffffff, 1, 1, 1, 0.9, 4); cam.postFX.addColorMatrix().brightness(1.45); }
+    const cam = this.cameras.main; brilho(cam);
     this.palco = this.add.container(0, 0);
     this.add.image(W / 2, H - 45, 't', S.cheio).setTint(0x05070f).setDisplaySize(W, 90).setDepth(5);
     this.fala = texto(this, W / 2, H - 45, '', 16).setOrigin(0.5).setAlign('center').setDepth(6);
@@ -1587,7 +1605,7 @@ class Sonho extends Phaser.Scene {
   create() {
     Som.zona = 8; this.vida = 3; this.moedas = 0; this.invul = 0; this.recarga = 0; this.t = 0; this.proxMoeda = 1200; this.proxBicho = 3000; this.fim = false; this.lista = []; // lista: moedas, bichos e tiros, cada um com seu tipo
     this.rnd = new Phaser.Math.RandomDataGenerator([Date.now()]); this.input.setDefaultCursor('none');
-    const cam = this.cameras.main; cam.setBackgroundColor(0x1b1040); if (cam.postFX) { cam.postFX.addBloom(0xffffff, 1, 1, 1, 1, 4); cam.postFX.addColorMatrix().brightness(1.45); cam.postFX.addVignette(0.5, 0.5, 0.85, 0.45); }
+    const cam = this.cameras.main; cam.setBackgroundColor(0x1b1040); brilho(cam, 1, [0.85, 0.45]);
     // fundo de sonho: estrelas, luas de cor estranha e um robô gigante que passa devagar
     this.fundo = Array.from({ length: 90 }, (_, i) => { const p = 1 + i % 3; return Object.assign(this.add.image(Math.random() * W, Math.random() * H, 't', 'px').setScale(p).setAlpha(0.2 + p * 0.2), { v: p * 45 }); });
     for (const [x, y, i, c, e, v] of [[300, 130, 14, 0x3a2470, 12, 14], [860, 400, 14, 0x502a6e, 20, 22], [1500, 250, 360, 0x36225f, 22, 30]]) this.fundo.push(Object.assign(this.im(x, y, i, c, e), { v, larga: e * 16 }));
@@ -1689,7 +1707,7 @@ class Oficina extends Phaser.Scene {
   create() {
     Som.zona = 4; this.ocupado = false; this.input.setDefaultCursor('default');
     const zn = ZONAS[2], cam = this.cameras.main; cam.setBackgroundColor(0x1d0d18);
-    if (cam.postFX) { cam.postFX.addBloom(0xffffff, 1, 1, 1, 0.9, 4); cam.postFX.addColorMatrix().brightness(1.45); cam.postFX.addVignette(0.5, 0.5, 0.95, 0.3); }
+    brilho(cam, 0.9, [0.95, 0.3]);
     // cenário
     ventilador(this, 96, 90, 4, zn.longe); const pas = ventilador(this, 420, 60, 4, zn.longe)[1]; this.tweens.add({ targets: pas, rotation: Math.PI * 2, duration: 2600, repeat: -1 }); // um parado, um girando
     for (let j = 0; j < 4; j++) this.im(250, 20 + j * 64, 23, zn.perto); this.im(250, 276, 6, zn.perto).setVisible(false);
@@ -2044,6 +2062,7 @@ document.fonts.load('24px Pixel').catch(() => {}).then(() => {
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH }, input: { gamepad: true },
     physics: { default: 'arcade', arcade: { gravity: { y: 900 }, fixedStep: false } }, scene: [Fase, Tela, Historia, Sonho, Oficina, Pausa],
   });
+  jogo.events.on('poststep', medeQuadros);
 });
 
 // Pausa: cena por cima da fase, que fica congelada. Aproveita os textos e as instruções da Tela.

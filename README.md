@@ -6,7 +6,7 @@ Zib achava o seu planeta um tédio. Então pegou uma nave emprestada. Só esquec
 
 Jogo de plataforma em pixel art para Windows e navegador, com 4 fases, 4 dificuldades e uma nave para montar na oficina de um robô. Em português, inglês e espanhol. Funciona sem internet, sem anúncios e sem coletar dados.
 
-**[Jogar no navegador](https://coisadedev-apps.github.io/zib/)**
+**[Jogar no navegador](https://coisadedev-apps.github.io/zib-the-game/)**
 
 ![Zib na floresta](imagens/02-floresta.png)
 
@@ -47,7 +47,7 @@ Isso gera `jogar.html`, um arquivo único que abre com dois cliques, e a pasta `
 
 Quer traduzir para outro idioma? Copie `src/texto-en.js`, traduza e inclua o arquivo novo na lista do `montar.py`.
 
-Achou um problema? Abra uma [issue](https://github.com/coisadedev-apps/zib/issues).
+Achou um problema? Abra uma [issue](https://github.com/coisadedev-apps/zib-the-game/issues).
 
 ## Licença
 

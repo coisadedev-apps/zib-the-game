@@ -6,7 +6,7 @@ Zib thought his planet was boring. So he borrowed a spaceship. He just forgot to
 
 A pixel art platformer for Windows and the browser, with 4 levels, 4 difficulties and a ship to rebuild in a robot's workshop. In Portuguese, English and Spanish. Works offline, with no ads and no data collection.
 
-**[Play in your browser](https://coisadedev-apps.github.io/zib/)**
+**[Play in your browser](https://coisadedev-apps.github.io/zib-the-game/)**
 
 ![Zib in the forest](imagens/02-floresta.png)
 
@@ -29,7 +29,7 @@ You only need Python 3. Run `python3 montar.py` to generate `jogar.html`, a sing
 
 To add a language, copy `src/texto-en.js`, translate it and add the new file to the list in `montar.py`.
 
-Found a problem? Open an [issue](https://github.com/coisadedev-apps/zib/issues).
+Found a problem? Open an [issue](https://github.com/coisadedev-apps/zib-the-game/issues).
 
 ## License
 
